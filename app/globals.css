@@ -1,0 +1,115 @@
+:root {
+  --plaster: #e6ebea;
+  --board: #f9fbfa;
+  --ink: #18282f;
+  --pencil: #4d5f66;
+  --line: #b4c1c2;
+  --blue-tape: #1f63c6;
+  --yellow-tape: #f3d250;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--plaster); color: var(--ink);
+  font: 400 1.0625rem/1.55 "Schibsted Grotesk Variable", system-ui, sans-serif;
+}
+h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; }
+ul { list-style: none; }
+h1 { font-size: clamp(2.4rem, 5vw, 3.75rem); line-height: 1.04; letter-spacing: -0.03em; font-weight: 750; text-wrap: balance; }
+h2 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.015em; font-weight: 700; }
+h3 { font-size: 1.0625rem; line-height: 1.35; font-weight: 700; }
+a { color: var(--blue-tape); text-underline-offset: 0.18em; }
+:focus-visible { outline: 3px solid var(--blue-tape); outline-offset: 3px; }
+
+.site-header, main { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
+.site-header { padding-block: 1.5rem; }
+.site-header a { color: inherit; font-weight: 750; font-size: 1.25rem; letter-spacing: -0.02em; text-decoration: none; }
+main { padding-block: clamp(1.5rem, 5vw, 4rem) 6rem; }
+.lead { max-width: 36rem; font-size: 1.1875rem; line-height: 1.5; }
+.form-note { color: var(--pencil); font-size: 0.9375rem; }
+
+.home { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
+.intro { display: grid; gap: 1.5rem; }
+.audit-form { display: grid; gap: 0.5rem; margin-top: 0.75rem; }
+.audit-form label { font-weight: 650; }
+.field { display: flex; background: #fff; border: 2px solid var(--ink); }
+.field:focus-within { outline: 3px solid var(--blue-tape); outline-offset: 2px; }
+.field input { flex: 1; min-width: 0; padding: 0.9rem 1rem; border: 0; background: none; font: inherit; color: inherit; outline: none; }
+.field input::placeholder { color: #68797f; }
+button { font: inherit; font-weight: 650; cursor: pointer; }
+.field button { padding: 0.9rem 1.25rem; border: 0; background: var(--ink); color: #fff; }
+.field button:hover { background: #2b424c; }
+.field button:disabled { background: var(--pencil); cursor: progress; }
+.form-error { font-weight: 600; color: #9b1c1c; }
+.sample figcaption { margin-top: 1rem; color: var(--pencil); font-size: 0.9375rem; }
+
+/* The page drawing. Tape is the one loud thing on the site. */
+.map { background: var(--board); border: 2px solid var(--ink); }
+.zone { position: relative; padding: 0.8rem 1rem 1rem; }
+.zone + .zone { border-top: 1px solid var(--line); }
+.zone-name { font-size: 0.875rem; color: var(--pencil); }
+.zone-art { display: grid; gap: 0.4rem; margin-top: 0.5rem; }
+.zone-art i { display: block; height: 0.45rem; background: #d5dedd; }
+.zone-bar .zone-art { grid-template-columns: 5rem 1fr; }
+.zone-bar .zone-art i { height: 1rem; }
+.zone-heading .zone-art i { height: 1.15rem; width: 78%; }
+.zone-heading .zone-art i + i { height: 0.7rem; width: 45%; }
+.zone-image .zone-art { grid-template-columns: repeat(3, 1fr); }
+.zone-image .zone-art i { height: 4.25rem; background: linear-gradient(to top right, transparent calc(50% - 1px), var(--line) 50%, transparent calc(50% + 1px)), #d5dedd; }
+.zone-text .zone-art i:last-child { width: 60%; }
+.zone-listing .zone-art i:first-child { width: 40%; }
+.zone-bar .zone-art i:last-child, .zone-heading .zone-art i:last-child, .zone-plain .zone-art { display: none; }
+.tapes { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.6rem; }
+.zone:not(.zone-plain) .tapes { margin-top: -0.55rem; position: relative; padding-left: 1rem; }
+.tape {
+  display: block; padding: 0.3rem 1rem; font-size: 0.9375rem; font-weight: 650; line-height: 1.35;
+  text-decoration: none; rotate: -1.2deg;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 5px) 20%, 100% 40%, calc(100% - 5px) 60%, 100% 80%, calc(100% - 4px) 100%, 0 100%, 5px 80%, 0 60%, 5px 40%, 0 20%);
+}
+li:nth-child(even) > .tape { rotate: 0.9deg; }
+.tape-fail { background: var(--blue-tape); color: #fff; }
+.tape-warn { background: var(--yellow-tape); color: var(--ink); }
+a.tape:hover { text-decoration: underline; }
+a.tape:focus-visible { clip-path: none; }
+.key { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-size: 0.9375rem; }
+.sample .key { margin-top: 0.25rem; }
+.swatch { display: inline-block; width: 1.5rem; height: 0.75rem; margin-right: 0.45rem; }
+.swatch-fail { background: var(--blue-tape); }
+.swatch-warn { background: var(--yellow-tape); }
+
+.report { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: clamp(2.5rem, 6vw, 5rem); align-items: start; }
+.report-main { display: grid; gap: 1rem; }
+.report-main > section { display: grid; gap: 1rem; margin-top: 2.25rem; }
+.address { overflow-wrap: anywhere; }
+.report aside { position: sticky; top: 1.5rem; display: grid; gap: 1rem; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
+.secondary { padding: 0.6rem 1rem; background: none; border: 2px solid var(--ink); color: inherit; }
+.secondary:hover { background: var(--board); }
+.fixes { padding-left: 1.6rem; display: grid; gap: 1.5rem; }
+.fixes li::marker { font-weight: 750; }
+.fixes h3 { font-size: 1.1875rem; }
+.fixes h3 a { color: inherit; }
+.fixes p, .snag p { max-width: 38rem; overflow-wrap: anywhere; }
+.fix { margin-top: 0.3rem; color: var(--pencil); }
+.listing { max-width: 38rem; padding: 1.1rem 1.25rem; background: #fff; overflow-wrap: anywhere; }
+.listing span { font-size: 0.875rem; color: var(--pencil); }
+.listing strong { display: block; font-size: 1.1875rem; font-weight: 500; color: var(--blue-tape); }
+.listing p { font-size: 0.9375rem; }
+.snags { border-top: 1px solid var(--line); }
+.snag { padding: 1rem 0 1.1rem 2.25rem; border-bottom: 1px solid var(--line); position: relative; scroll-margin-top: 1rem; }
+.snag::before { content: ""; position: absolute; left: 0; top: 1.3rem; width: 1.4rem; height: 0.75rem; }
+.snag-fail::before { background: var(--blue-tape); }
+.snag-warn::before { background: var(--yellow-tape); }
+.snag-pass { padding-left: 0; }
+.snag:target { background: var(--board); }
+.evidence { margin-top: 0.5rem; font-size: 0.9375rem; overflow-wrap: anywhere; }
+.message { display: grid; gap: 1rem; }
+
+@media (max-width: 56rem) {
+  .home, .report { grid-template-columns: minmax(0, 1fr); }
+  .report aside { position: static; }
+}
+@media (max-width: 30rem) {
+  .field { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
